@@ -1,0 +1,64 @@
+server:
+  port: 8087
+  shutdown: graceful
+
+spring:
+  application:
+    name: search
+  profiles:
+    active: ${APP_ENV:dev}
+  autoconfigure:
+    exclude:
+      - org.springframework.boot.autoconfigure.jdbc.DataSourceAutoConfiguration
+      - com.baomidou.mybatisplus.autoconfigure.MybatisPlusAutoConfiguration
+  mvc:
+    throw-exception-if-no-handler-found: true
+  web:
+    resources:
+      add-mappings: true
+  jackson:
+    time-zone: Asia/Shanghai
+    date-format: yyyy-MM-dd HH:mm:ss
+  data:
+    redis:
+      host: ${REDIS_HOST:127.0.0.1}
+      port: ${REDIS_PORT:6379}
+      database: ${REDIS_DATABASE:0}
+      timeout: 3000ms
+      connect-timeout: 1500ms
+
+logging:
+  config: classpath:music-trace-spring.xml
+
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: true
+  global-config:
+    banner: false
+    db-config:
+      logic-delete-field: deleted
+      logic-delete-value: 1
+      logic-not-delete-value: 0
+
+app:
+  name: search
+  version: 1.0.0
+  env: ${APP_ENV:dev}
+  api:
+    prefix: /api/search
+
+music:
+  trace:
+    dir: ${MUSIC_TRACE_DIR:./data/music-trace}
+    max-file-size: ${MUSIC_TRACE_MAX_FILE_SIZE:100MB}
+    max-history: ${MUSIC_TRACE_MAX_HISTORY:30}
+    total-size-cap: ${MUSIC_TRACE_TOTAL_SIZE_CAP:2GB}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      show-details: always

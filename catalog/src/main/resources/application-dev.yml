@@ -1,0 +1,23 @@
+spring:
+  config:
+    import:
+      - optional:nacos:music-common.yaml?group=${NACOS_GROUP:DEFAULT_GROUP}&refreshEnabled=true
+      - optional:nacos:music-dev.yaml?group=${NACOS_GROUP:DEFAULT_GROUP}&refreshEnabled=true
+  nacos:
+    import-check:
+      enabled: false
+  cloud:
+    nacos:
+      server-addr: ${NACOS_SERVER_ADDR:127.0.0.1:8848}
+      discovery:
+        server-addr: ${NACOS_SERVER_ADDR:127.0.0.1:8848}
+        group: ${NACOS_GROUP:DEFAULT_GROUP}
+      config:
+        server-addr: ${NACOS_SERVER_ADDR:127.0.0.1:8848}
+        group: ${NACOS_GROUP:DEFAULT_GROUP}
+        file-extension: yaml
+        refresh-enabled: true
+        import-check:
+          enabled: false
+app:
+  env: dev

@@ -1,0 +1,32 @@
+server:
+  port: 8080
+  shutdown: graceful
+
+spring:
+  application:
+    name: gateway
+  profiles:
+    active: ${APP_ENV:dev}
+  main:
+    web-application-type: reactive
+
+logging:
+  config: classpath:music-trace-spring.xml
+
+music:
+  trace:
+    dir: ${MUSIC_TRACE_DIR:./data/music-trace}
+    max-file-size: ${MUSIC_TRACE_MAX_FILE_SIZE:100MB}
+    max-history: ${MUSIC_TRACE_MAX_HISTORY:30}
+    total-size-cap: ${MUSIC_TRACE_TOTAL_SIZE_CAP:2GB}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      show-details: always
+
+# 网关路由、鉴权过滤器、限流与 CORS 待各业务服务开发测试完成后再配置

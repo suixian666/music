@@ -1,0 +1,69 @@
+server:
+  port: 8082
+  shutdown: graceful
+
+spring:
+  application:
+    name: audit
+  profiles:
+    active: ${APP_ENV:dev}
+  mvc:
+    throw-exception-if-no-handler-found: true
+  web:
+    resources:
+      add-mappings: true
+  jackson:
+    time-zone: Asia/Shanghai
+    date-format: yyyy-MM-dd HH:mm:ss
+  data:
+    redis:
+      host: ${REDIS_HOST:127.0.0.1}
+      port: ${REDIS_PORT:6379}
+      database: ${REDIS_DATABASE:0}
+      timeout: 3000ms
+      connect-timeout: 1500ms
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: ${MYSQL_URL:jdbc:mysql://127.0.0.1:3306/music_audit?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&useSSL=false&allowPublicKeyRetrieval=true}
+    username: ${MYSQL_USERNAME:music}
+    password: ${MYSQL_PASSWORD:music}
+    hikari:
+      maximum-pool-size: ${MYSQL_POOL_MAX:5}
+      minimum-idle: ${MYSQL_POOL_MIN:1}
+      connection-timeout: 5000
+
+logging:
+  config: classpath:music-trace-spring.xml
+
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: true
+  global-config:
+    banner: false
+    db-config:
+      logic-delete-field: deleted
+      logic-delete-value: 1
+      logic-not-delete-value: 0
+
+app:
+  name: audit
+  version: 1.0.0
+  env: ${APP_ENV:dev}
+  api:
+    prefix: /api/admin/audit
+
+music:
+  trace:
+    dir: ${MUSIC_TRACE_DIR:./data/music-trace}
+    max-file-size: ${MUSIC_TRACE_MAX_FILE_SIZE:100MB}
+    max-history: ${MUSIC_TRACE_MAX_HISTORY:30}
+    total-size-cap: ${MUSIC_TRACE_TOTAL_SIZE_CAP:2GB}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      show-details: always
