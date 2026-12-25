@@ -3,10 +3,25 @@ server:
   shutdown: graceful
 
 spring:
+  config:
+    import:
+      - optional:nacos:music-common.yaml?group=${NACOS_GROUP:DEFAULT_GROUP}&refreshEnabled=true
+      - optional:nacos:music-dev.yaml?group=${NACOS_GROUP:DEFAULT_GROUP}&refreshEnabled=true
+  cloud:
+    nacos:
+      server-addr: ${NACOS_SERVER_ADDR:127.0.0.1:8848}
+      discovery:
+        server-addr: ${NACOS_SERVER_ADDR:127.0.0.1:8848}
+        group: ${NACOS_GROUP:DEFAULT_GROUP}
+      config:
+        server-addr: ${NACOS_SERVER_ADDR:127.0.0.1:8848}
+        group: ${NACOS_GROUP:DEFAULT_GROUP}
+        file-extension: yaml
+        refresh-enabled: true
+        import-check:
+          enabled: false
   application:
     name: auth
-  profiles:
-    active: ${APP_ENV:dev}
   mvc:
     throw-exception-if-no-handler-found: true
   web:
@@ -22,6 +37,8 @@ spring:
       database: ${REDIS_DATABASE:0}
       timeout: 3000ms
       connect-timeout: 1500ms
+      password: 919919
+      username: root
   datasource:
     driver-class-name: com.mysql.cj.jdbc.Driver
     url: ${MYSQL_URL:jdbc:mysql://127.0.0.1:3306/music_auth?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&useSSL=false&allowPublicKeyRetrieval=true}
@@ -48,9 +65,16 @@ mybatis-plus:
 app:
   name: auth
   version: 1.0.0
-  env: ${APP_ENV:dev}
+  env: dev
   api:
-    prefix: /api/auth
+    prefix: /
+
+auth:
+  jwt:
+    issuer: ${JWT_ISSUER:music-auth}
+    # 仅用于本地开发，生产环境必须通过 JWT_SECRET 注入独立的高强度密钥
+    secret: ${JWT_SECRET:music-auth-jwt-dev-secret-change-me-2026}
+    expire-seconds: ${JWT_EXPIRE_SECONDS:604800}
 
 music:
   trace:

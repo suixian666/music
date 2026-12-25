@@ -15,7 +15,7 @@ import lombok.Getter;
 public enum ErrorCode {
 
     /** 成功。 */
-    SUCCESS(0, "success", 200),
+    SUCCESS(200, "success", 200),
 
     /** 参数校验失败。 */
     PARAM_INVALID(40001, "参数校验失败", 400),

@@ -3,10 +3,18 @@ server:
   shutdown: graceful
 
 spring:
+  cloud:
+    nacos:
+      server-addr: ${NACOS_SERVER_ADDR:127.0.0.1:8848}
+      discovery:
+        server-addr: ${NACOS_SERVER_ADDR:127.0.0.1:8848}
+        group: ${NACOS_GROUP:DEFAULT_GROUP}
+      config:
+        server-addr: ${NACOS_SERVER_ADDR:127.0.0.1:8848}
+        import-check:
+          enabled: false
   application:
     name: gateway
-  profiles:
-    active: ${APP_ENV:dev}
   main:
     web-application-type: reactive
 

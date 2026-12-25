@@ -3,10 +3,25 @@ server:
   shutdown: graceful
 
 spring:
+  config:
+    import:
+      - optional:nacos:music-common.yaml?group=${NACOS_GROUP:DEFAULT_GROUP}&refreshEnabled=true
+      - optional:nacos:music-dev.yaml?group=${NACOS_GROUP:DEFAULT_GROUP}&refreshEnabled=true
+  cloud:
+    nacos:
+      server-addr: ${NACOS_SERVER_ADDR:127.0.0.1:8848}
+      discovery:
+        server-addr: ${NACOS_SERVER_ADDR:127.0.0.1:8848}
+        group: ${NACOS_GROUP:DEFAULT_GROUP}
+      config:
+        server-addr: ${NACOS_SERVER_ADDR:127.0.0.1:8848}
+        group: ${NACOS_GROUP:DEFAULT_GROUP}
+        file-extension: yaml
+        refresh-enabled: true
+        import-check:
+          enabled: false
   application:
     name: playlist
-  profiles:
-    active: ${APP_ENV:dev}
   mvc:
     throw-exception-if-no-handler-found: true
   web:
@@ -48,7 +63,7 @@ mybatis-plus:
 app:
   name: playlist
   version: 1.0.0
-  env: ${APP_ENV:dev}
+  env: dev
   api:
     prefix: /api/playlists
 
