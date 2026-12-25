@@ -3,6 +3,8 @@ package com.nuc.music.auth.vo;
 
 import lombok.Data;
 
+import java.util.List;
+
 @Data
 public class LoginVO {
 
@@ -20,5 +22,8 @@ public class LoginVO {
 
     /** 头像 URL/key。 */
     private String avatarUrl;
+
+    /** 角色编码列表。 */
+    private List<String> roles;
 
 }

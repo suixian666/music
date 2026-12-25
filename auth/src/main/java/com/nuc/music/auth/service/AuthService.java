@@ -16,6 +16,8 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.List;
+
 
 @Service
 public class AuthService   {
@@ -57,6 +59,11 @@ public class AuthService   {
 
         sysUserMapper.insert(user);
 
+        Long defaultRoleId = sysUserMapper.selectRoleIdByCode("USER");
+        if (defaultRoleId != null) {
+            sysUserMapper.insertUserRole(user.getId(), defaultRoleId);
+        }
+
         RegisterVO vos = new RegisterVO(user.getId(), user.getUsername(), user.getNickname());
 
         return vos;
@@ -79,12 +86,15 @@ public class AuthService   {
             throw new BizException(ErrorCode.FORBIDDEN, "用户已被禁用");
         }
 
+        List<String> roles = sysUserMapper.selectRoleCodes(user.getId());
+
         LoginVO loginVO = new LoginVO();
-        loginVO.setToken(jwtUtil.createToken(user.getId(), user.getUsername()));
+        loginVO.setToken(jwtUtil.createToken(user.getId(), user.getUsername(), roles));
         loginVO.setUserId(user.getId());
         loginVO.setUsername(user.getUsername());
         loginVO.setNickname(user.getNickname());
         loginVO.setAvatarUrl(user.getAvatarUrl());
+        loginVO.setRoles(roles);
         return loginVO;
 
 
