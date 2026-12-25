@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1480" height="884" viewBox="0 0 1480 884" font-family="'Microsoft YaHei','PingFang SC','Noto Sans SC','Segoe UI',sans-serif">
+<defs><filter id="shadow" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="2" stdDeviation="4" flood-color="#0F172A" flood-opacity="0.06"/></filter><filter id="card" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="1" stdDeviation="2" flood-color="#0F172A" flood-opacity="0.05"/></filter><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#64748B"/></marker></defs>
+<rect width="1480" height="884" fill="#F8FAFC"/>
+<rect x="36" y="20" width="5" height="56" rx="2.5" fill="#D97706"/>
+<text x="56" y="45" font-size="25" font-weight="700" fill="#0F172A">gateway-service · 架构与数据流</text>
+<text x="56" y="73" font-size="12.5" fill="#64748B">端口 8080 · 无 MySQL · Spring Cloud Gateway（WebFlux）· JWT 验签 · 限流 / CORS / WebSocket 转发</text>
+<rect x="50" y="108" width="360" height="504" rx="14" fill="#FFFFFF" stroke="#CBD5E1"/>
+<text x="74" y="140" font-size="15.5" font-weight="700" fill="#1E293B">调用入口</text>
+<text x="386" y="140" font-size="10.5" fill="#94A3B8" text-anchor="end">5 个入口</text>
+<rect x="440" y="108" width="430" height="504" rx="14" fill="#F1F5F9" stroke="#CBD5E1"/>
+<text x="464" y="140" font-size="15.5" font-weight="700" fill="#1E293B">服务内部结构</text>
+<text x="846" y="140" font-size="10.5" fill="#94A3B8" text-anchor="end">Spring Boot 3 · JDK 21</text>
+<rect x="900" y="108" width="530" height="504" rx="14" fill="#FFFFFF" stroke="#CBD5E1"/>
+<text x="924" y="140" font-size="15.5" font-weight="700" fill="#1E293B">数据与依赖</text>
+<text x="1406" y="140" font-size="10.5" fill="#94A3B8" text-anchor="end">Feign / MQ / DB / 中间件</text>
+<path d="M410 360 H438" fill="none" stroke="#64748B" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M870 360 H898" fill="none" stroke="#64748B" stroke-width="2" marker-end="url(#arrow)"/>
+<g filter="url(#card)"><rect x="70" y="160" width="320" height="64" rx="10" fill="#F8FAFC" stroke="#E2E8F0"/><rect x="70" y="160" width="4" height="64" rx="2" fill="#D97706"/></g>
+<text x="86" y="183" font-size="12.8" font-weight="700" fill="#0F172A">HTTP /api/{模块}/**</text>
+<text x="86" y="201" font-size="10.5" font-weight="400" fill="#64748B">C 端与业务接口统一入口</text>
+<g filter="url(#card)"><rect x="70" y="230" width="320" height="64" rx="10" fill="#F8FAFC" stroke="#E2E8F0"/><rect x="70" y="230" width="4" height="64" rx="2" fill="#D97706"/></g>
+<text x="86" y="253" font-size="12.8" font-weight="700" fill="#0F172A">HTTP /api/admin/**</text>
+<text x="86" y="271" font-size="10.5" font-weight="400" fill="#64748B">管理端接口，校验 ADMIN 角色</text>
+<g filter="url(#card)"><rect x="70" y="300" width="320" height="64" rx="10" fill="#F8FAFC" stroke="#E2E8F0"/><rect x="70" y="300" width="4" height="64" rx="2" fill="#D97706"/></g>
+<text x="86" y="323" font-size="12.8" font-weight="700" fill="#0F172A">WebSocket /ws/listen、/ws/notify</text>
+<text x="86" y="341" font-size="10.5" font-weight="400" fill="#64748B">实时房间与通知长连接转发</text>
+<g filter="url(#card)"><rect x="70" y="370" width="320" height="64" rx="10" fill="#F8FAFC" stroke="#E2E8F0"/><rect x="70" y="370" width="4" height="64" rx="2" fill="#D97706"/></g>
+<text x="86" y="393" font-size="12.8" font-weight="700" fill="#0F172A">白名单请求</text>
+<text x="86" y="411" font-size="10.5" font-weight="400" fill="#64748B">登录注册、公开曲库/歌单、搜索只读</text>
+<g filter="url(#card)"><rect x="70" y="440" width="320" height="64" rx="10" fill="#F8FAFC" stroke="#E2E8F0"/><rect x="70" y="440" width="4" height="64" rx="2" fill="#D97706"/></g>
+<text x="86" y="463" font-size="12.8" font-weight="700" fill="#0F172A">CORS 预检请求</text>
+<text x="86" y="481" font-size="10.5" font-weight="400" fill="#64748B">放行 music-web / music-admin 来源</text>
+<g filter="url(#card)"><rect x="458" y="160" width="394" height="58" rx="10" fill="#FFFFFF" stroke="#E2E8F0"/><rect x="458" y="160" width="4" height="58" rx="2" fill="#D97706"/></g>
+<text x="474" y="182" font-size="13" font-weight="700" fill="#0F172A">全局过滤器 GlobalFilter</text>
+<text x="474" y="200" font-size="10.5" font-weight="400" fill="#64748B">AuthGlobalFilter 验签、身份透传、伪造头清洗</text>
+<g filter="url(#card)"><rect x="458" y="227" width="394" height="58" rx="10" fill="#FFFFFF" stroke="#E2E8F0"/><rect x="458" y="227" width="4" height="58" rx="2" fill="#D97706"/></g>
+<text x="474" y="249" font-size="13" font-weight="700" fill="#0F172A">路由配置 RouteLocator</text>
+<text x="474" y="267" font-size="10.5" font-weight="400" fill="#64748B">按 /api/{模块}/** 转发；/internal/** 不配置路由</text>
+<g filter="url(#card)"><rect x="458" y="294" width="394" height="58" rx="10" fill="#FFFFFF" stroke="#E2E8F0"/><rect x="458" y="294" width="4" height="58" rx="2" fill="#D97706"/></g>
+<text x="474" y="316" font-size="13" font-weight="700" fill="#0F172A">权限与限流过滤器</text>
+<text x="474" y="334" font-size="10.5" font-weight="400" fill="#64748B">/api/admin/** 校验 ADMIN；Redis 限流计数</text>
+<g filter="url(#card)"><rect x="458" y="361" width="394" height="58" rx="10" fill="#FFFFFF" stroke="#E2E8F0"/><rect x="458" y="361" width="4" height="58" rx="2" fill="#D97706"/></g>
+<text x="474" y="383" font-size="13" font-weight="700" fill="#0F172A">WebSocket 代理</text>
+<text x="474" y="401" font-size="10.5" font-weight="400" fill="#64748B">lb:ws://listen-service、lb:ws://notify-service</text>
+<g filter="url(#card)"><rect x="458" y="428" width="394" height="58" rx="10" fill="#FFFFFF" stroke="#E2E8F0"/><rect x="458" y="428" width="4" height="58" rx="2" fill="#D97706"/></g>
+<text x="474" y="450" font-size="13" font-weight="700" fill="#0F172A">CORS 与异常处理</text>
+<text x="474" y="468" font-size="10.5" font-weight="400" fill="#64748B">双前端来源白名单；401/403/429 统一 JSON</text>
+<g filter="url(#card)"><rect x="920" y="160" width="238" height="76" rx="10" fill="#F8FAFC" stroke="#E2E8F0"/><rect x="920" y="160" width="4" height="76" rx="2" fill="#14B8A6"/></g>
+<text x="934" y="183" font-size="12.5" font-weight="700" fill="#0F172A">Nacos</text>
+<text x="934" y="202" font-size="10.2" font-weight="400" fill="#64748B">路由配置、服务发现</text>
+<g filter="url(#card)"><rect x="1172" y="160" width="238" height="76" rx="10" fill="#F8FAFC" stroke="#E2E8F0"/><rect x="1172" y="160" width="4" height="76" rx="2" fill="#EF4444"/></g>
+<text x="1186" y="183" font-size="12.5" font-weight="700" fill="#0F172A">Redis 7</text>
+<text x="1186" y="202" font-size="10.2" font-weight="400" fill="#64748B">令牌版本、限流计数</text>
+<g filter="url(#card)"><rect x="920" y="246" width="238" height="76" rx="10" fill="#F8FAFC" stroke="#E2E8F0"/><rect x="920" y="246" width="4" height="76" rx="2" fill="#BE185D"/></g>
+<text x="934" y="269" font-size="12.5" font-weight="700" fill="#0F172A">listen-service</text>
+<text x="934" y="288" font-size="10.2" font-weight="400" fill="#64748B">lb:ws:// 转发 /ws/listen</text>
+<g filter="url(#card)"><rect x="1172" y="246" width="238" height="76" rx="10" fill="#F8FAFC" stroke="#E2E8F0"/><rect x="1172" y="246" width="4" height="76" rx="2" fill="#BE185D"/></g>
+<text x="1186" y="269" font-size="12.5" font-weight="700" fill="#0F172A">notify-service</text>
+<text x="1186" y="288" font-size="10.2" font-weight="400" fill="#64748B">lb:ws:// 转发 /ws/notify</text>
+<g filter="url(#card)"><rect x="920" y="332" width="238" height="76" rx="10" fill="#F8FAFC" stroke="#E2E8F0"/><rect x="920" y="332" width="4" height="76" rx="2" fill="#2563EB"/></g>
+<text x="934" y="355" font-size="12.5" font-weight="700" fill="#0F172A">12 个业务服务</text>
+<text x="934" y="374" font-size="10.2" font-weight="400" fill="#64748B">按路径路由转发 /api/**</text>
+<g filter="url(#card)"><rect x="1172" y="332" width="238" height="76" rx="10" fill="#F8FAFC" stroke="#E2E8F0"/><rect x="1172" y="332" width="4" height="76" rx="2" fill="#0EA5E9"/></g>
+<text x="1186" y="355" font-size="12.5" font-weight="700" fill="#0F172A">music-web / music-admin</text>
+<text x="1186" y="374" font-size="10.2" font-weight="400" fill="#64748B">前端开发/部署来源白名单</text>
+<rect x="920" y="438" width="490" height="150" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-dasharray="4 4"/>
+<text x="938" y="462" font-size="12" font-weight="700" fill="#475569">关键约束 / 说明</text>
+<text x="938" y="486" font-size="11.3" fill="#475569">• 无数据库、无业务状态，只做认证、限流与转发</text>
+<text x="938" y="508" font-size="11.3" fill="#475569">• 清理客户端传入的 X-User-Id / X-Role / X-Internal-Token</text>
+<text x="938" y="530" font-size="11.3" fill="#475569">• /internal/** 不配置路由，仅允许内网服务间 Feign 调用</text>
+<text x="938" y="552" font-size="11.3" fill="#475569">• CORS 只放行 music-web、music-admin 配置的来源</text>
+<rect x="50" y="640" width="1380" height="208" rx="14" fill="#FFFFFF" stroke="#CBD5E1"/>
+<text x="74" y="673" font-size="15.5" font-weight="700" fill="#1E293B">数据流 / 处理步骤</text>
+<text x="1406" y="673" font-size="10.5" fill="#94A3B8" text-anchor="end">① → ⑥ 端到端处理链路</text>
+<rect x="74" y="690" width="428" height="66" rx="10" fill="#F8FAFC" stroke="#E2E8F0"/>
+<circle cx="100" cy="723" r="13" fill="#D97706"/>
+<text x="100" y="727.5" font-size="12.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">1</text>
+<text x="122" y="713" font-size="12.5" font-weight="700" fill="#0F172A">请求进入网关</text>
+<text x="122" y="731" font-size="10.6" font-weight="400" fill="#64748B">解析路径、方法、Header、token</text>
+<rect x="518" y="690" width="428" height="66" rx="10" fill="#F8FAFC" stroke="#E2E8F0"/>
+<circle cx="544" cy="723" r="13" fill="#D97706"/>
+<text x="544" y="727.5" font-size="12.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">2</text>
+<text x="566" y="713" font-size="12.5" font-weight="700" fill="#0F172A">白名单判断</text>
+<text x="566" y="731" font-size="10.6" font-weight="400" fill="#64748B">登录注册、公开只读接口直接放行</text>
+<rect x="962" y="690" width="428" height="66" rx="10" fill="#F8FAFC" stroke="#E2E8F0"/>
+<circle cx="988" cy="723" r="13" fill="#D97706"/>
+<text x="988" y="727.5" font-size="12.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">3</text>
+<text x="1010" y="713" font-size="12.5" font-weight="700" fill="#0F172A">JWT 验签</text>
+<text x="1010" y="731" font-size="10.6" font-weight="400" fill="#64748B">验签后比对令牌版本，解析 userId / roles</text>
+<rect x="74" y="770" width="428" height="66" rx="10" fill="#F8FAFC" stroke="#E2E8F0"/>
+<circle cx="100" cy="803" r="13" fill="#D97706"/>
+<text x="100" y="807.5" font-size="12.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">4</text>
+<text x="122" y="793" font-size="12.5" font-weight="700" fill="#0F172A">身份透传与清洗</text>
+<text x="122" y="811" font-size="10.6" font-weight="400" fill="#64748B">注入身份头，移除客户端伪造的同名头</text>
+<rect x="518" y="770" width="428" height="66" rx="10" fill="#F8FAFC" stroke="#E2E8F0"/>
+<circle cx="544" cy="803" r="13" fill="#D97706"/>
+<text x="544" y="807.5" font-size="12.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">5</text>
+<text x="566" y="793" font-size="12.5" font-weight="700" fill="#0F172A">角色与限流</text>
+<text x="566" y="811" font-size="10.6" font-weight="400" fill="#64748B">/api/admin/** 校验 ADMIN；Redis 限流</text>
+<rect x="962" y="770" width="428" height="66" rx="10" fill="#F8FAFC" stroke="#E2E8F0"/>
+<circle cx="988" cy="803" r="13" fill="#D97706"/>
+<text x="988" y="807.5" font-size="12.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">6</text>
+<text x="1010" y="793" font-size="12.5" font-weight="700" fill="#0F172A">路由转发 / 异常返回</text>
+<text x="1010" y="811" font-size="10.6" font-weight="400" fill="#64748B">转发目标服务，或统一返回 401/403/429</text>
+<text x="56" y="868" font-size="11.2" fill="#64748B">数据归属：无 MySQL · 跨服务：OpenFeign /internal/** + X-Internal-Token · 异步：RabbitMQ topic exchange · 令牌版本/缓存：Redis 7</text>
+</svg>

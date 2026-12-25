@@ -1,0 +1,133 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1480" height="900" viewBox="0 0 1480 900" font-family="'Microsoft YaHei','PingFang SC','Noto Sans SC','Segoe UI',sans-serif">
+<defs>
+  <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#64748B"/></marker>
+  <marker id="arrowBlue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#2563EB"/></marker>
+  <filter id="shadow" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="2" stdDeviation="4" flood-color="#0F172A" flood-opacity="0.07"/></filter>
+</defs>
+<rect width="1480" height="900" fill="#F8FAFC"/>
+<rect x="36" y="20" width="5" height="58" rx="2.5" fill="#2563EB"/>
+<text x="56" y="45" font-size="25" font-weight="700" fill="#0F172A">auth · 架构与数据流</text>
+<text x="56" y="73" font-size="12.5" fill="#64748B">端口 8081 · music_auth · Spring Boot 3 · JWT + Redis · RBAC 权限点 · 登录/用户/角色/权限管理</text>
+
+<!-- 左列：调用入口 -->
+<rect x="50" y="108" width="340" height="486" rx="14" fill="#FFFFFF" stroke="#CBD5E1"/>
+<rect x="50" y="108" width="340" height="42" rx="14" fill="#EFF6FF"/>
+<rect x="50" y="136" width="340" height="14" fill="#EFF6FF"/>
+<text x="72" y="136" font-size="15.5" font-weight="700" fill="#1E3A8A">调用入口</text>
+<text x="370" y="136" font-size="10.5" fill="#64748B" text-anchor="end">4 类调用方</text>
+
+<rect x="72" y="170" width="296" height="82" rx="9" fill="#F8FAFC" stroke="#CBD5E1"/>
+<text x="88" y="194" font-size="13.5" font-weight="700" fill="#0F172A">前端 / gateway</text>
+<text x="88" y="215" font-size="11.3" fill="#475569">/api/auth/**、/api/admin/**</text>
+<text x="88" y="235" font-size="11.3" fill="#64748B">网关校验 JWT 后注入 X-User-Id / X-Role</text>
+
+<rect x="72" y="266" width="296" height="82" rx="9" fill="#F8FAFC" stroke="#CBD5E1"/>
+<text x="88" y="290" font-size="13.5" font-weight="700" fill="#0F172A">业务服务 Feign</text>
+<text x="88" y="311" font-size="11.3" fill="#475569">/internal/auth/users/{id}/permissions</text>
+<text x="88" y="331" font-size="11.3" fill="#64748B">查询角色与有效权限 · 校验 X-Internal-Token</text>
+
+<rect x="72" y="362" width="296" height="82" rx="9" fill="#F8FAFC" stroke="#CBD5E1"/>
+<text x="88" y="386" font-size="13.5" font-weight="700" fill="#0F172A">管理后台</text>
+<text x="88" y="407" font-size="11.3" fill="#475569">用户角色 / 权限点 / 角色授权 / 登录日志</text>
+<text x="88" y="427" font-size="11.3" fill="#64748B">写操作发布 audit.log 审计事件</text>
+
+<rect x="72" y="458" width="296" height="82" rx="9" fill="#F8FAFC" stroke="#CBD5E1"/>
+<text x="88" y="482" font-size="13.5" font-weight="700" fill="#0F172A">JWT 令牌版本</text>
+<text x="88" y="503" font-size="11.3" fill="#475569">Redis 统一存储令牌版本与角色缓存</text>
+<text x="88" y="523" font-size="11.3" fill="#64748B">禁用用户时 kickout 立即失效</text>
+
+<!-- 中列：auth 服务 -->
+<rect x="430" y="108" width="450" height="486" rx="14" fill="#F1F5F9" stroke="#CBD5E1"/>
+<rect x="430" y="108" width="450" height="42" rx="14" fill="#DBEAFE"/>
+<rect x="430" y="136" width="450" height="14" fill="#DBEAFE"/>
+<text x="452" y="136" font-size="15.5" font-weight="700" fill="#1E3A8A">auth 服务（8081）</text>
+<text x="860" y="136" font-size="10.5" fill="#475569" text-anchor="end">控制层 / 服务层 / 安全支撑</text>
+
+<rect x="452" y="170" width="406" height="78" rx="9" fill="#FFFFFF" stroke="#BFDBFE"/>
+<text x="468" y="192" font-size="12.5" font-weight="700" fill="#1E3A8A">控制层</text>
+<text x="468" y="211" font-size="11" fill="#475569">AuthController · UserAdminController · RoleAdminController</text>
+<text x="468" y="230" font-size="11" fill="#475569">PermissionAdminController · LoginLogAdminController · InternalUserController</text>
+
+<rect x="452" y="260" width="406" height="94" rx="9" fill="#FFFFFF" stroke="#BFDBFE"/>
+<text x="468" y="282" font-size="12.5" font-weight="700" fill="#1E3A8A">核心服务层</text>
+<text x="468" y="301" font-size="11" fill="#475569">AuthService（注册/登录/退出） · UserService（角色绑定）</text>
+<text x="468" y="320" font-size="11" fill="#475569">RoleService（角色权限） · PermissionService（有效权限聚合）</text>
+<text x="468" y="339" font-size="11" fill="#475569">PermissionCacheService（缓存读写/按角色与权限失效） · LoginLogService</text>
+
+<rect x="452" y="366" width="406" height="78" rx="9" fill="#FFFFFF" stroke="#BFDBFE"/>
+<text x="468" y="388" font-size="12.5" font-weight="700" fill="#1E3A8A">安全支撑</text>
+<text x="468" y="407" font-size="11" fill="#475569">JwtTokenIssuer：按用户加载角色码 → 写入 JWT 的 roles claim</text>
+<text x="468" y="426" font-size="11" fill="#475569">AuditPublisher：事务提交后发布 audit.log（before / after 明细）</text>
+
+<rect x="452" y="456" width="406" height="84" rx="9" fill="#FFFFFF" stroke="#BFDBFE"/>
+<text x="468" y="478" font-size="12.5" font-weight="700" fill="#1E3A8A">数据访问层（MyBatis-Plus）</text>
+<text x="468" y="497" font-size="11" fill="#475569">UserMapper · RoleMapper · UserRoleMapper · LoginLogMapper</text>
+<text x="468" y="516" font-size="11" fill="#475569">PermissionMapper · RolePermissionMapper（version 乐观锁）</text>
+<text x="468" y="533" font-size="10.8" fill="#64748B">权限点 / 授权支持 active 软停用，不物理删除历史</text>
+
+<!-- 右列：数据、缓存、消息 -->
+<rect x="920" y="108" width="510" height="486" rx="14" fill="#FFFFFF" stroke="#CBD5E1"/>
+<rect x="920" y="108" width="510" height="42" rx="14" fill="#ECFDF5"/>
+<rect x="920" y="136" width="510" height="14" fill="#ECFDF5"/>
+<text x="942" y="136" font-size="15.5" font-weight="700" fill="#065F46">数据、缓存与消息</text>
+<text x="1408" y="136" font-size="10.5" fill="#64748B" text-anchor="end">MySQL 6 表 · Redis · RabbitMQ</text>
+
+<rect x="942" y="170" width="466" height="196" rx="9" fill="#F8FAFC" stroke="#CBD5E1"/>
+<text x="958" y="192" font-size="13" font-weight="700" fill="#0F172A">MySQL · music_auth</text>
+<rect x="958" y="204" width="208" height="28" rx="5" fill="#E2E8F0"/><text x="970" y="223" font-size="11.3" fill="#1E293B">sys_user · 用户</text>
+<rect x="958" y="238" width="208" height="28" rx="5" fill="#E2E8F0"/><text x="970" y="257" font-size="11.3" fill="#1E293B">sys_role · 角色</text>
+<rect x="958" y="272" width="208" height="28" rx="5" fill="#E2E8F0"/><text x="970" y="291" font-size="11.3" fill="#1E293B">sys_user_role · 用户角色</text>
+<rect x="958" y="306" width="208" height="28" rx="5" fill="#E2E8F0"/><text x="970" y="325" font-size="11.3" fill="#1E293B">sys_login_log · 登录日志</text>
+<rect x="1180" y="204" width="214" height="62" rx="5" fill="#DBEAFE" stroke="#93C5FD"/><text x="1192" y="224" font-size="11.5" font-weight="700" fill="#1E3A8A">sys_permission · 权限点</text><text x="1192" y="241" font-size="10.5" fill="#334155">code / name / module / active</text><text x="1192" y="256" font-size="10.5" fill="#334155">version · uk_code</text>
+<rect x="1180" y="272" width="214" height="62" rx="5" fill="#DBEAFE" stroke="#93C5FD"/><text x="1192" y="292" font-size="11.5" font-weight="700" fill="#1E3A8A">sys_role_permission · 授权</text><text x="1192" y="309" font-size="10.5" fill="#334155">role_id / permission_id / active</text><text x="1192" y="324" font-size="10.5" fill="#334155">version · 唯一约束防重复</text>
+
+<rect x="942" y="380" width="466" height="82" rx="9" fill="#FFF7ED" stroke="#FDBA74"/>
+<text x="958" y="402" font-size="13" font-weight="700" fill="#9A3412">Redis</text>
+<text x="958" y="421" font-size="11" fill="#7C2D12">JWT 令牌版本（token-version，网关与业务服务共享）</text>
+<text x="958" y="439" font-size="11" fill="#7C2D12">auth:user:roles:{userId} · auth:user:perms:{userId} → 30min + 抖动</text>
+<text x="958" y="454" font-size="10.5" fill="#9A3412">空权限使用空集合哨兵；变更时按用户/角色/权限反查删除</text>
+
+<rect x="942" y="476" width="466" height="66" rx="9" fill="#F5F3FF" stroke="#C4B5FD"/>
+<text x="958" y="498" font-size="13" font-weight="700" fill="#5B21B6">RabbitMQ</text>
+<text x="958" y="517" font-size="11" fill="#5B21B6">audit.log：用户/角色/权限/授权变更，事务提交后发布</text>
+<text x="958" y="533" font-size="10.5" fill="#6D28D9">目标：audit 服务统一落库与查询</text>
+
+<!-- 列间箭头 -->
+<line x1="390" y1="300" x2="428" y2="300" stroke="#64748B" stroke-width="2" marker-end="url(#arrow)"/>
+<line x1="880" y1="300" x2="918" y2="300" stroke="#64748B" stroke-width="2" marker-end="url(#arrow)"/>
+
+<!-- 底部流程 -->
+<rect x="50" y="620" width="1380" height="250" rx="14" fill="#FFFFFF" stroke="#CBD5E1"/>
+<text x="72" y="652" font-size="15.5" font-weight="700" fill="#1E3A8A">权限加载与缓存失效流程</text>
+
+<rect x="72" y="676" width="290" height="78" rx="9" fill="#EFF6FF" stroke="#93C5FD"/>
+<text x="88" y="700" font-size="12.5" font-weight="700" fill="#1E3A8A">① 业务接口校验</text>
+<text x="88" y="720" font-size="11" fill="#334155">@AdminOnly</text>
+<text x="88" y="738" font-size="11" fill="#334155">JwtAuthInterceptor 校验角色</text>
+
+<line x1="362" y1="715" x2="400" y2="715" stroke="#2563EB" stroke-width="2" marker-end="url(#arrowBlue)"/>
+
+<rect x="402" y="676" width="300" height="78" rx="9" fill="#FFF7ED" stroke="#FDBA74"/>
+<text x="418" y="700" font-size="12.5" font-weight="700" fill="#9A3412">② 读权限缓存</text>
+<text x="418" y="720" font-size="11" fill="#7C2D12">Redis Set: auth:user:perms:{userId}</text>
+<text x="418" y="738" font-size="11" fill="#7C2D12">命中直接返回；空集合哨兵防止穿透</text>
+
+<line x1="702" y1="715" x2="740" y2="715" stroke="#2563EB" stroke-width="2" marker-end="url(#arrowBlue)"/>
+
+<rect x="742" y="676" width="330" height="78" rx="9" fill="#ECFDF5" stroke="#6EE7B7"/>
+<text x="758" y="700" font-size="12.5" font-weight="700" fill="#065F46">③ 未命中：Feign 查询 auth</text>
+<text x="758" y="720" font-size="11" fill="#065F46">GET /internal/auth/users/{id}/permissions</text>
+<text x="758" y="738" font-size="11" fill="#065F46">聚合 sys_role_permission(active=1) + sys_permission(active=1)</text>
+
+<line x1="1072" y1="715" x2="1110" y2="715" stroke="#2563EB" stroke-width="2" marker-end="url(#arrowBlue)"/>
+
+<rect x="1112" y="676" width="296" height="78" rx="9" fill="#F5F3FF" stroke="#C4B5FD"/>
+<text x="1128" y="700" font-size="12.5" font-weight="700" fill="#5B21B6">④ 写回并返回</text>
+<text x="1128" y="720" font-size="11" fill="#5B21B6">写缓存 TTL 30min + 抖动；ADMIN 返回 "*"</text>
+<text x="1128" y="738" font-size="11" fill="#5B21B6">按 roles claim 匹配角色</text>
+
+<rect x="72" y="774" width="1336" height="74" rx="9" fill="#F8FAFC" stroke="#CBD5E1"/>
+<text x="88" y="797" font-size="12.3" font-weight="700" fill="#0F172A">⑤ 权限/角色变更 → 失效缓存 → 下次重建</text>
+<text x="88" y="817" font-size="11" fill="#334155">用户角色变更：删 auth:user:roles:{id}、auth:user:perms:{id}　｜　角色授权变更：按角色反查用户删权限缓存　｜　权限启停：按权限反查角色与用户删缓存</text>
+<text x="88" y="836" font-size="11" fill="#64748B">全部变更在事务提交后清理缓存并发布 audit.log；权限点与授权保留历史，active=0 软停用；并发编辑用 version 乐观锁（冲突 40901）</text>
+</svg>

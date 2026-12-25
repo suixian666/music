@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1480" height="884" viewBox="0 0 1480 884" font-family="'Microsoft YaHei','PingFang SC','Noto Sans SC','Segoe UI',sans-serif">
+<defs><filter id="shadow" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="2" stdDeviation="4" flood-color="#0F172A" flood-opacity="0.06"/></filter><filter id="card" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="1" stdDeviation="2" flood-color="#0F172A" flood-opacity="0.05"/></filter><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#64748B"/></marker></defs>
+<rect width="1480" height="884" fill="#F8FAFC"/>
+<rect x="36" y="20" width="5" height="56" rx="2.5" fill="#059669"/>
+<text x="56" y="45" font-size="25" font-weight="700" fill="#0F172A">stats-service · 架构与数据流</text>
+<text x="56" y="73" font-size="12.5" fill="#64748B">端口 8093 · music_stats · Spring Boot 3 · RabbitMQ 聚合 · 时长 / 偏好演变 / 年度总结</text>
+<rect x="50" y="108" width="360" height="504" rx="14" fill="#FFFFFF" stroke="#CBD5E1"/>
+<text x="74" y="140" font-size="15.5" font-weight="700" fill="#1E293B">调用入口</text>
+<text x="386" y="140" font-size="10.5" fill="#94A3B8" text-anchor="end">5 个入口</text>
+<rect x="440" y="108" width="430" height="504" rx="14" fill="#F1F5F9" stroke="#CBD5E1"/>
+<text x="464" y="140" font-size="15.5" font-weight="700" fill="#1E293B">服务内部结构</text>
+<text x="846" y="140" font-size="10.5" fill="#94A3B8" text-anchor="end">Spring Boot 3 · JDK 21</text>
+<rect x="900" y="108" width="530" height="504" rx="14" fill="#FFFFFF" stroke="#CBD5E1"/>
+<text x="924" y="140" font-size="15.5" font-weight="700" fill="#1E293B">数据与依赖</text>
+<text x="1406" y="140" font-size="10.5" fill="#94A3B8" text-anchor="end">Feign / MQ / DB / 中间件</text>
+<path d="M410 360 H438" fill="none" stroke="#64748B" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M870 360 H898" fill="none" stroke="#64748B" stroke-width="2" marker-end="url(#arrow)"/>
+<g filter="url(#card)"><rect x="70" y="160" width="320" height="64" rx="10" fill="#F8FAFC" stroke="#E2E8F0"/><rect x="70" y="160" width="4" height="64" rx="2" fill="#059669"/></g>
+<text x="86" y="183" font-size="12.8" font-weight="700" fill="#0F172A">GET /api/stats/overview</text>
+<text x="86" y="201" font-size="10.5" font-weight="400" fill="#64748B">听歌时长、播放次数总览</text>
+<g filter="url(#card)"><rect x="70" y="230" width="320" height="64" rx="10" fill="#F8FAFC" stroke="#E2E8F0"/><rect x="70" y="230" width="4" height="64" rx="2" fill="#059669"/></g>
+<text x="86" y="253" font-size="12.8" font-weight="700" fill="#0F172A">GET /api/stats/preference</text>
+<text x="86" y="271" font-size="10.5" font-weight="400" fill="#64748B">曲风 / 年代 / 歌手偏好分析</text>
+<g filter="url(#card)"><rect x="70" y="300" width="320" height="64" rx="10" fill="#F8FAFC" stroke="#E2E8F0"/><rect x="70" y="300" width="4" height="64" rx="2" fill="#059669"/></g>
+<text x="86" y="323" font-size="12.8" font-weight="700" fill="#0F172A">GET /api/stats/evolution</text>
+<text x="86" y="341" font-size="10.5" font-weight="400" fill="#64748B">偏好演变（按月）</text>
+<g filter="url(#card)"><rect x="70" y="370" width="320" height="64" rx="10" fill="#F8FAFC" stroke="#E2E8F0"/><rect x="70" y="370" width="4" height="64" rx="2" fill="#059669"/></g>
+<text x="86" y="393" font-size="12.8" font-weight="700" fill="#0F172A">GET /api/stats/yearly/{year}</text>
+<text x="86" y="411" font-size="10.5" font-weight="400" fill="#64748B">年度音乐总结</text>
+<g filter="url(#card)"><rect x="70" y="440" width="320" height="64" rx="10" fill="#F8FAFC" stroke="#E2E8F0"/><rect x="70" y="440" width="4" height="64" rx="2" fill="#059669"/></g>
+<text x="86" y="463" font-size="12.8" font-weight="700" fill="#0F172A">MQ behavior.play.recorded</text>
+<text x="86" y="481" font-size="10.5" font-weight="400" fill="#64748B">消费播放事件进行异步聚合</text>
+<g filter="url(#card)"><rect x="458" y="160" width="394" height="58" rx="10" fill="#FFFFFF" stroke="#E2E8F0"/><rect x="458" y="160" width="4" height="58" rx="2" fill="#059669"/></g>
+<text x="474" y="182" font-size="13" font-weight="700" fill="#0F172A">StatsController</text>
+<text x="474" y="200" font-size="10.5" font-weight="400" fill="#64748B">总览、偏好分析、偏好演变、年度总结</text>
+<g filter="url(#card)"><rect x="458" y="227" width="394" height="58" rx="10" fill="#FFFFFF" stroke="#E2E8F0"/><rect x="458" y="227" width="4" height="58" rx="2" fill="#059669"/></g>
+<text x="474" y="249" font-size="13" font-weight="700" fill="#0F172A">PlayEventConsumer</text>
+<text x="474" y="267" font-size="10.5" font-weight="400" fill="#64748B">消费 behavior.play.recorded，幂等累计</text>
+<g filter="url(#card)"><rect x="458" y="294" width="394" height="58" rx="10" fill="#FFFFFF" stroke="#E2E8F0"/><rect x="458" y="294" width="4" height="58" rx="2" fill="#059669"/></g>
+<text x="474" y="316" font-size="13" font-weight="700" fill="#0F172A">DailyStatService / SongStatService</text>
+<text x="474" y="334" font-size="10.5" font-weight="400" fill="#64748B">日统计、歌曲累计统计更新</text>
+<g filter="url(#card)"><rect x="458" y="361" width="394" height="58" rx="10" fill="#FFFFFF" stroke="#E2E8F0"/><rect x="458" y="361" width="4" height="58" rx="2" fill="#059669"/></g>
+<text x="474" y="383" font-size="13" font-weight="700" fill="#0F172A">MonthlyStatService</text>
+<text x="474" y="401" font-size="10.5" font-weight="400" fill="#64748B">月度标签/歌手聚合</text>
+<g filter="url(#card)"><rect x="458" y="428" width="394" height="58" rx="10" fill="#FFFFFF" stroke="#E2E8F0"/><rect x="458" y="428" width="4" height="58" rx="2" fill="#059669"/></g>
+<text x="474" y="450" font-size="13" font-weight="700" fill="#0F172A">YearlySummaryService</text>
+<text x="474" y="468" font-size="10.5" font-weight="400" fill="#64748B">年度总结生成与缓存</text>
+<g filter="url(#card)"><rect x="458" y="495" width="394" height="58" rx="10" fill="#FFFFFF" stroke="#E2E8F0"/><rect x="458" y="495" width="4" height="58" rx="2" fill="#059669"/></g>
+<text x="474" y="517" font-size="13" font-weight="700" fill="#0F172A">Mapper 层 / CatalogFeign</text>
+<text x="474" y="535" font-size="10.5" font-weight="400" fill="#64748B">5 张统计表；查询歌曲标签/歌手元数据</text>
+<g filter="url(#card)"><rect x="920" y="160" width="238" height="76" rx="10" fill="#F8FAFC" stroke="#E2E8F0"/><rect x="920" y="160" width="4" height="76" rx="2" fill="#2563EB"/></g>
+<text x="934" y="183" font-size="12.5" font-weight="700" fill="#0F172A">MySQL · music_stats</text>
+<text x="934" y="202" font-size="10.2" font-weight="400" fill="#64748B">5 张表：歌曲/日/月标签/月歌手/年度</text>
+<g filter="url(#card)"><rect x="1172" y="160" width="238" height="76" rx="10" fill="#F8FAFC" stroke="#E2E8F0"/><rect x="1172" y="160" width="4" height="76" rx="2" fill="#F97316"/></g>
+<text x="1186" y="183" font-size="12.5" font-weight="700" fill="#0F172A">RabbitMQ</text>
+<text x="1186" y="202" font-size="10.2" font-weight="400" fill="#64748B">behavior.play.recorded 事件</text>
+<g filter="url(#card)"><rect x="920" y="246" width="238" height="76" rx="10" fill="#F8FAFC" stroke="#E2E8F0"/><rect x="920" y="246" width="4" height="76" rx="2" fill="#4F46E5"/></g>
+<text x="934" y="269" font-size="12.5" font-weight="700" fill="#0F172A">catalog-service</text>
+<text x="934" y="288" font-size="10.2" font-weight="400" fill="#64748B">查询标签、歌手、年代元数据</text>
+<g filter="url(#card)"><rect x="1172" y="246" width="238" height="76" rx="10" fill="#F8FAFC" stroke="#E2E8F0"/><rect x="1172" y="246" width="4" height="76" rx="2" fill="#EF4444"/></g>
+<text x="1186" y="269" font-size="12.5" font-weight="700" fill="#0F172A">Redis 7</text>
+<text x="1186" y="288" font-size="10.2" font-weight="400" fill="#64748B">统计结果缓存、事件幂等（可选）</text>
+<g filter="url(#card)"><rect x="920" y="332" width="238" height="76" rx="10" fill="#F8FAFC" stroke="#E2E8F0"/><rect x="920" y="332" width="4" height="76" rx="2" fill="#0D9488"/></g>
+<text x="934" y="355" font-size="12.5" font-weight="700" fill="#0F172A">behavior-service</text>
+<text x="934" y="374" font-size="10.2" font-weight="400" fill="#64748B">事件来源，不直接读其数据库</text>
+<g filter="url(#card)"><rect x="1172" y="332" width="238" height="76" rx="10" fill="#F8FAFC" stroke="#E2E8F0"/><rect x="1172" y="332" width="4" height="76" rx="2" fill="#D97706"/></g>
+<text x="1186" y="355" font-size="12.5" font-weight="700" fill="#0F172A">gateway-service</text>
+<text x="1186" y="374" font-size="10.2" font-weight="400" fill="#64748B">/api/stats/** 路由</text>
+<rect x="920" y="438" width="490" height="150" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-dasharray="4 4"/>
+<text x="938" y="462" font-size="12" font-weight="700" fill="#475569">关键约束 / 说明</text>
+<text x="938" y="486" font-size="11.3" fill="#475569">• 统计包含所有有效播放，不因推荐排除而扣减</text>
+<text x="938" y="508" font-size="11.3" fill="#475569">• 事件按 event_no 幂等累计，重复消费不重复计数</text>
+<text x="938" y="530" font-size="11.3" fill="#475569">• 歌曲元数据缺失时不错误统计，可异步补充</text>
+<text x="938" y="552" font-size="11.3" fill="#475569">• 年度总结按年懒生成并缓存</text>
+<rect x="50" y="640" width="1380" height="208" rx="14" fill="#FFFFFF" stroke="#CBD5E1"/>
+<text x="74" y="673" font-size="15.5" font-weight="700" fill="#1E293B">数据流 / 处理步骤</text>
+<text x="1406" y="673" font-size="10.5" fill="#94A3B8" text-anchor="end">① → ⑥ 端到端处理链路</text>
+<rect x="74" y="690" width="428" height="66" rx="10" fill="#F8FAFC" stroke="#E2E8F0"/>
+<circle cx="100" cy="723" r="13" fill="#059669"/>
+<text x="100" y="727.5" font-size="12.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">1</text>
+<text x="122" y="713" font-size="12.5" font-weight="700" fill="#0F172A">消费事件</text>
+<text x="122" y="731" font-size="10.6" font-weight="400" fill="#64748B">behavior.play.recorded，按 event_no 幂等</text>
+<rect x="518" y="690" width="428" height="66" rx="10" fill="#F8FAFC" stroke="#E2E8F0"/>
+<circle cx="544" cy="723" r="13" fill="#059669"/>
+<text x="544" y="727.5" font-size="12.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">2</text>
+<text x="566" y="713" font-size="12.5" font-weight="700" fill="#0F172A">补充元数据</text>
+<text x="566" y="731" font-size="10.6" font-weight="400" fill="#64748B">Feign 查歌曲标签、歌手并缓存</text>
+<rect x="962" y="690" width="428" height="66" rx="10" fill="#F8FAFC" stroke="#E2E8F0"/>
+<circle cx="988" cy="723" r="13" fill="#059669"/>
+<text x="988" y="727.5" font-size="12.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">3</text>
+<text x="1010" y="713" font-size="12.5" font-weight="700" fill="#0F172A">更新日/歌曲统计</text>
+<text x="1010" y="731" font-size="10.6" font-weight="400" fill="#64748B">user_daily_stat、user_song_stat 累计</text>
+<rect x="74" y="770" width="428" height="66" rx="10" fill="#F8FAFC" stroke="#E2E8F0"/>
+<circle cx="100" cy="803" r="13" fill="#059669"/>
+<text x="100" y="807.5" font-size="12.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">4</text>
+<text x="122" y="793" font-size="12.5" font-weight="700" fill="#0F172A">更新月度聚合</text>
+<text x="122" y="811" font-size="10.6" font-weight="400" fill="#64748B">按月累计标签与歌手收听权重</text>
+<rect x="518" y="770" width="428" height="66" rx="10" fill="#F8FAFC" stroke="#E2E8F0"/>
+<circle cx="544" cy="803" r="13" fill="#059669"/>
+<text x="544" y="807.5" font-size="12.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">5</text>
+<text x="566" y="793" font-size="12.5" font-weight="700" fill="#0F172A">查询展示</text>
+<text x="566" y="811" font-size="10.6" font-weight="400" fill="#64748B">偏好分析、偏好演变按维度聚合返回</text>
+<rect x="962" y="770" width="428" height="66" rx="10" fill="#F8FAFC" stroke="#E2E8F0"/>
+<circle cx="988" cy="803" r="13" fill="#059669"/>
+<text x="988" y="807.5" font-size="12.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">6</text>
+<text x="1010" y="793" font-size="12.5" font-weight="700" fill="#0F172A">年度总结</text>
+<text x="1010" y="811" font-size="10.6" font-weight="400" fill="#64748B">按年聚合 Top 曲风/歌手/歌曲并缓存</text>
+<text x="56" y="868" font-size="11.2" fill="#64748B">数据归属：music_stats · 跨服务：OpenFeign /internal/** + X-Internal-Token · 异步：RabbitMQ topic exchange · 会话/缓存：Redis 7</text>
+</svg>

@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1480" height="884" viewBox="0 0 1480 884" font-family="'Microsoft YaHei','PingFang SC','Noto Sans SC','Segoe UI',sans-serif">
+<defs><filter id="shadow" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="2" stdDeviation="4" flood-color="#0F172A" flood-opacity="0.06"/></filter><filter id="card" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="1" stdDeviation="2" flood-color="#0F172A" flood-opacity="0.05"/></filter><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#64748B"/></marker></defs>
+<rect width="1480" height="884" fill="#F8FAFC"/>
+<rect x="36" y="20" width="5" height="56" rx="2.5" fill="#7C3AED"/>
+<text x="56" y="45" font-size="25" font-weight="700" fill="#0F172A">playlist-service · 架构与数据流</text>
+<text x="56" y="73" font-size="12.5" fill="#64748B">端口 8086 · music_playlist · Spring Boot 3 · 歌单 CRUD · 协作乐观锁 · 收藏与分享</text>
+<rect x="50" y="108" width="360" height="504" rx="14" fill="#FFFFFF" stroke="#CBD5E1"/>
+<text x="74" y="140" font-size="15.5" font-weight="700" fill="#1E293B">调用入口</text>
+<text x="386" y="140" font-size="10.5" fill="#94A3B8" text-anchor="end">6 个入口</text>
+<rect x="440" y="108" width="430" height="504" rx="14" fill="#F1F5F9" stroke="#CBD5E1"/>
+<text x="464" y="140" font-size="15.5" font-weight="700" fill="#1E293B">服务内部结构</text>
+<text x="846" y="140" font-size="10.5" fill="#94A3B8" text-anchor="end">Spring Boot 3 · JDK 21</text>
+<rect x="900" y="108" width="530" height="504" rx="14" fill="#FFFFFF" stroke="#CBD5E1"/>
+<text x="924" y="140" font-size="15.5" font-weight="700" fill="#1E293B">数据与依赖</text>
+<text x="1406" y="140" font-size="10.5" fill="#94A3B8" text-anchor="end">Feign / MQ / DB / 中间件</text>
+<path d="M410 360 H438" fill="none" stroke="#64748B" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M870 360 H898" fill="none" stroke="#64748B" stroke-width="2" marker-end="url(#arrow)"/>
+<g filter="url(#card)"><rect x="70" y="160" width="320" height="64" rx="10" fill="#F8FAFC" stroke="#E2E8F0"/><rect x="70" y="160" width="4" height="64" rx="2" fill="#7C3AED"/></g>
+<text x="86" y="183" font-size="12.8" font-weight="700" fill="#0F172A">GET /api/playlists/**</text>
+<text x="86" y="201" font-size="10.5" font-weight="400" fill="#64748B">歌单列表、详情、曲目查询</text>
+<g filter="url(#card)"><rect x="70" y="230" width="320" height="64" rx="10" fill="#F8FAFC" stroke="#E2E8F0"/><rect x="70" y="230" width="4" height="64" rx="2" fill="#7C3AED"/></g>
+<text x="86" y="253" font-size="12.8" font-weight="700" fill="#0F172A">POST/PUT/DELETE /api/playlists/**</text>
+<text x="86" y="271" font-size="10.5" font-weight="400" fill="#64748B">歌单创建、编辑、发布、曲序调整</text>
+<g filter="url(#card)"><rect x="70" y="300" width="320" height="64" rx="10" fill="#F8FAFC" stroke="#E2E8F0"/><rect x="70" y="300" width="4" height="64" rx="2" fill="#7C3AED"/></g>
+<text x="86" y="323" font-size="12.8" font-weight="700" fill="#0F172A">POST /api/playlists/{id}/collaborators</text>
+<text x="86" y="341" font-size="10.5" font-weight="400" fill="#64748B">邀请 / 撤销协作者</text>
+<g filter="url(#card)"><rect x="70" y="370" width="320" height="64" rx="10" fill="#F8FAFC" stroke="#E2E8F0"/><rect x="70" y="370" width="4" height="64" rx="2" fill="#7C3AED"/></g>
+<text x="86" y="393" font-size="12.8" font-weight="700" fill="#0F172A">POST /api/playlists/{id}/collect</text>
+<text x="86" y="411" font-size="10.5" font-weight="400" fill="#64748B">收藏 / 取消收藏歌单</text>
+<g filter="url(#card)"><rect x="70" y="440" width="320" height="64" rx="10" fill="#F8FAFC" stroke="#E2E8F0"/><rect x="70" y="440" width="4" height="64" rx="2" fill="#7C3AED"/></g>
+<text x="86" y="463" font-size="12.8" font-weight="700" fill="#0F172A">内部 /internal/playlists/**</text>
+<text x="86" y="481" font-size="10.5" font-weight="400" fill="#64748B">推荐、搜索批量拉取歌单快照</text>
+<g filter="url(#card)"><rect x="70" y="510" width="320" height="64" rx="10" fill="#F8FAFC" stroke="#E2E8F0"/><rect x="70" y="510" width="4" height="64" rx="2" fill="#7C3AED"/></g>
+<text x="86" y="533" font-size="12.8" font-weight="700" fill="#0F172A">管理端 /api/admin/playlists/**</text>
+<text x="86" y="551" font-size="10.5" font-weight="400" fill="#64748B">歌单上下架、推荐位管理</text>
+<g filter="url(#card)"><rect x="458" y="160" width="394" height="58" rx="10" fill="#FFFFFF" stroke="#E2E8F0"/><rect x="458" y="160" width="4" height="58" rx="2" fill="#7C3AED"/></g>
+<text x="474" y="182" font-size="13" font-weight="700" fill="#0F172A">PlaylistController</text>
+<text x="474" y="200" font-size="10.5" font-weight="400" fill="#64748B">列表、详情、创建、编辑、发布、曲序接口</text>
+<g filter="url(#card)"><rect x="458" y="227" width="394" height="58" rx="10" fill="#FFFFFF" stroke="#E2E8F0"/><rect x="458" y="227" width="4" height="58" rx="2" fill="#7C3AED"/></g>
+<text x="474" y="249" font-size="13" font-weight="700" fill="#0F172A">CollaboratorController / Service</text>
+<text x="474" y="267" font-size="10.5" font-weight="400" fill="#64748B">邀请、撤销、成员资格校验</text>
+<g filter="url(#card)"><rect x="458" y="294" width="394" height="58" rx="10" fill="#FFFFFF" stroke="#E2E8F0"/><rect x="458" y="294" width="4" height="58" rx="2" fill="#7C3AED"/></g>
+<text x="474" y="316" font-size="13" font-weight="700" fill="#0F172A">PlaylistSongService</text>
+<text x="474" y="334" font-size="10.5" font-weight="400" fill="#64748B">曲目增删、排序、事务内一次更新</text>
+<g filter="url(#card)"><rect x="458" y="361" width="394" height="58" rx="10" fill="#FFFFFF" stroke="#E2E8F0"/><rect x="458" y="361" width="4" height="58" rx="2" fill="#7C3AED"/></g>
+<text x="474" y="383" font-size="13" font-weight="700" fill="#0F172A">CollectService</text>
+<text x="474" y="401" font-size="10.5" font-weight="400" fill="#64748B">收藏/取消、计数、首次收藏记录</text>
+<g filter="url(#card)"><rect x="458" y="428" width="394" height="58" rx="10" fill="#FFFFFF" stroke="#E2E8F0"/><rect x="458" y="428" width="4" height="58" rx="2" fill="#7C3AED"/></g>
+<text x="474" y="450" font-size="13" font-weight="700" fill="#0F172A">Mapper 层</text>
+<text x="474" y="468" font-size="10.5" font-weight="400" fill="#64748B">playlist / playlist_song / collaborator / collect</text>
+<g filter="url(#card)"><rect x="458" y="495" width="394" height="58" rx="10" fill="#FFFFFF" stroke="#E2E8F0"/><rect x="458" y="495" width="4" height="58" rx="2" fill="#7C3AED"/></g>
+<text x="474" y="517" font-size="13" font-weight="700" fill="#0F172A">EventPublisher / Feign</text>
+<text x="474" y="535" font-size="10.5" font-weight="400" fill="#64748B">发布 playlist.* 事件；调用 catalog/user</text>
+<g filter="url(#card)"><rect x="920" y="160" width="238" height="76" rx="10" fill="#F8FAFC" stroke="#E2E8F0"/><rect x="920" y="160" width="4" height="76" rx="2" fill="#2563EB"/></g>
+<text x="934" y="183" font-size="12.5" font-weight="700" fill="#0F172A">MySQL · music_playlist</text>
+<text x="934" y="202" font-size="10.2" font-weight="400" fill="#64748B">4 张表：歌单/歌曲/协作者/收藏</text>
+<g filter="url(#card)"><rect x="1172" y="160" width="238" height="76" rx="10" fill="#F8FAFC" stroke="#E2E8F0"/><rect x="1172" y="160" width="4" height="76" rx="2" fill="#EF4444"/></g>
+<text x="1186" y="183" font-size="12.5" font-weight="700" fill="#0F172A">Redis 7</text>
+<text x="1186" y="202" font-size="10.2" font-weight="400" fill="#64748B">歌单详情缓存、Redisson 分布式锁</text>
+<g filter="url(#card)"><rect x="920" y="246" width="238" height="76" rx="10" fill="#F8FAFC" stroke="#E2E8F0"/><rect x="920" y="246" width="4" height="76" rx="2" fill="#F97316"/></g>
+<text x="934" y="269" font-size="12.5" font-weight="700" fill="#0F172A">RabbitMQ</text>
+<text x="934" y="288" font-size="10.2" font-weight="400" fill="#64748B">playlist.changed / collect / collab.invited</text>
+<g filter="url(#card)"><rect x="1172" y="246" width="238" height="76" rx="10" fill="#F8FAFC" stroke="#E2E8F0"/><rect x="1172" y="246" width="4" height="76" rx="2" fill="#4F46E5"/></g>
+<text x="1186" y="269" font-size="12.5" font-weight="700" fill="#0F172A">catalog-service</text>
+<text x="1186" y="288" font-size="10.2" font-weight="400" fill="#64748B">校验歌曲存在、补充曲目信息</text>
+<g filter="url(#card)"><rect x="920" y="332" width="238" height="76" rx="10" fill="#F8FAFC" stroke="#E2E8F0"/><rect x="920" y="332" width="4" height="76" rx="2" fill="#C026D3"/></g>
+<text x="934" y="355" font-size="12.5" font-weight="700" fill="#0F172A">notify-service</text>
+<text x="934" y="374" font-size="10.2" font-weight="400" fill="#64748B">协作邀请通知（经 MQ）</text>
+<g filter="url(#card)"><rect x="1172" y="332" width="238" height="76" rx="10" fill="#F8FAFC" stroke="#E2E8F0"/><rect x="1172" y="332" width="4" height="76" rx="2" fill="#D97706"/></g>
+<text x="1186" y="355" font-size="12.5" font-weight="700" fill="#0F172A">gateway-service</text>
+<text x="1186" y="374" font-size="10.2" font-weight="400" fill="#64748B">C 端与管理端路由入口</text>
+<rect x="920" y="438" width="490" height="150" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-dasharray="4 4"/>
+<text x="938" y="462" font-size="12" font-weight="700" fill="#475569">关键约束 / 说明</text>
+<text x="938" y="486" font-size="11.3" fill="#475569">• 协作提交必须校验成员资格与 version，冲突返回 409</text>
+<text x="938" y="508" font-size="11.3" fill="#475569">• 撤销协作者后，其保留页面也不能再提交修改</text>
+<text x="938" y="530" font-size="11.3" fill="#475569">• playlist_song 联合唯一，排序在同一事务内更新</text>
+<text x="938" y="552" font-size="11.3" fill="#475569">• 私密 / 下架 / OFFLINE 歌单不进入推荐与搜索</text>
+<rect x="50" y="640" width="1380" height="208" rx="14" fill="#FFFFFF" stroke="#CBD5E1"/>
+<text x="74" y="673" font-size="15.5" font-weight="700" fill="#1E293B">数据流 / 处理步骤</text>
+<text x="1406" y="673" font-size="10.5" fill="#94A3B8" text-anchor="end">① → ⑥ 端到端处理链路</text>
+<rect x="74" y="690" width="428" height="66" rx="10" fill="#F8FAFC" stroke="#E2E8F0"/>
+<circle cx="100" cy="723" r="13" fill="#7C3AED"/>
+<text x="100" y="727.5" font-size="12.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">1</text>
+<text x="122" y="713" font-size="12.5" font-weight="700" fill="#0F172A">创建/编辑歌单</text>
+<text x="122" y="731" font-size="10.6" font-weight="400" fill="#64748B">校验角色与所有权，写入并 version + 1</text>
+<rect x="518" y="690" width="428" height="66" rx="10" fill="#F8FAFC" stroke="#E2E8F0"/>
+<circle cx="544" cy="723" r="13" fill="#7C3AED"/>
+<text x="544" y="727.5" font-size="12.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">2</text>
+<text x="566" y="713" font-size="12.5" font-weight="700" fill="#0F172A">协作提交</text>
+<text x="566" y="731" font-size="10.6" font-weight="400" fill="#64748B">校验成员资格与 version，冲突返回 409</text>
+<rect x="962" y="690" width="428" height="66" rx="10" fill="#F8FAFC" stroke="#E2E8F0"/>
+<circle cx="988" cy="723" r="13" fill="#7C3AED"/>
+<text x="988" y="727.5" font-size="12.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">3</text>
+<text x="1010" y="713" font-size="12.5" font-weight="700" fill="#0F172A">撤销协作</text>
+<text x="1010" y="731" font-size="10.6" font-weight="400" fill="#64748B">status=REVOKED，后续提交立即被拒绝</text>
+<rect x="74" y="770" width="428" height="66" rx="10" fill="#F8FAFC" stroke="#E2E8F0"/>
+<circle cx="100" cy="803" r="13" fill="#7C3AED"/>
+<text x="100" y="807.5" font-size="12.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">4</text>
+<text x="122" y="793" font-size="12.5" font-weight="700" fill="#0F172A">发布歌单</text>
+<text x="122" y="811" font-size="10.6" font-weight="400" fill="#64748B">visibility/status 变更后发布 playlist.changed</text>
+<rect x="518" y="770" width="428" height="66" rx="10" fill="#F8FAFC" stroke="#E2E8F0"/>
+<circle cx="544" cy="803" r="13" fill="#7C3AED"/>
+<text x="544" y="807.5" font-size="12.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">5</text>
+<text x="566" y="793" font-size="12.5" font-weight="700" fill="#0F172A">收藏歌单</text>
+<text x="566" y="811" font-size="10.6" font-weight="400" fill="#64748B">写 playlist_collect，计数 + 1，发布事件</text>
+<rect x="962" y="770" width="428" height="66" rx="10" fill="#F8FAFC" stroke="#E2E8F0"/>
+<circle cx="988" cy="803" r="13" fill="#7C3AED"/>
+<text x="988" y="807.5" font-size="12.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">6</text>
+<text x="1010" y="793" font-size="12.5" font-weight="700" fill="#0F172A">缓存失效</text>
+<text x="1010" y="811" font-size="10.6" font-weight="400" fill="#64748B">更新或删除 Redis 歌单详情缓存</text>
+<text x="56" y="868" font-size="11.2" fill="#64748B">数据归属：music_playlist · 跨服务：OpenFeign /internal/** + X-Internal-Token · 异步：RabbitMQ topic exchange · 会话/缓存：Redis 7</text>
+</svg>

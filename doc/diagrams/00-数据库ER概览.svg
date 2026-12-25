@@ -1,0 +1,192 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="982" viewBox="0 0 1600 982" font-family="'Microsoft YaHei','PingFang SC','Noto Sans SC','Segoe UI',sans-serif">
+  <rect width="1600" height="982" fill="#F8FAFC"/>
+  <rect x="36" y="22" width="6" height="48" rx="3" fill="#2563EB"/>
+  <text x="56" y="46" font-size="26" font-weight="700" fill="#0F172A">数据库 ER 概览 · 11 个业务库 + ES 索引</text>
+  <text x="56" y="74" font-size="13" fill="#64748B">按微服务垂直分库（database-per-service）· 单库单表、不做水平分表 · 跨服务仅保存逻辑 ID，不建物理外键、不跨库 JOIN</text>
+
+  <!-- Row 1 -->
+  <!-- 1 auth -->
+  <g>
+    <rect x="50" y="98" width="360" height="160" rx="12" fill="#FFFFFF" stroke="#CBD5E1"/>
+    <rect x="50" y="98" width="4" height="160" rx="2" fill="#2563EB"/>
+    <text x="70" y="125" font-size="14.5" font-weight="700" fill="#1E3A8A">music_auth · 账户库</text>
+    <text x="70" y="150" font-size="11" fill="#475569">· sys_user 用户（uk username，BCrypt）</text>
+    <text x="70" y="169" font-size="11" fill="#475569">· sys_role 角色（USER / FAN / ADMIN）</text>
+    <text x="70" y="188" font-size="11" fill="#475569">· sys_user_role 用户-角色关联</text>
+    <text x="70" y="207" font-size="11" fill="#475569">· sys_login_log 登录日志</text>
+    <text x="70" y="236" font-size="10.5" fill="#94A3B8">auth-service：登录 / 会话 / 人员管理</text>
+  </g>
+  <!-- 2 catalog -->
+  <g>
+    <rect x="430" y="98" width="360" height="160" rx="12" fill="#FFFFFF" stroke="#CBD5E1"/>
+    <rect x="430" y="98" width="4" height="160" rx="2" fill="#4F46E5"/>
+    <text x="450" y="125" font-size="14.5" font-weight="700" fill="#3730A3">music_catalog · 曲库库</text>
+    <text x="450" y="150" font-size="11" fill="#475569">· artist 歌手 / album 专辑</text>
+    <text x="450" y="169" font-size="11" fill="#475569">· song 歌曲（audio_object_key、license）</text>
+    <text x="450" y="188" font-size="11" fill="#475569">· song_artist / song_tag 多对多关联</text>
+    <text x="450" y="207" font-size="11" fill="#475569">· tag 标签（曲风 / 语种 / 场景）</text>
+    <text x="450" y="226" font-size="11" fill="#475569">· lyric 逐行时间戳歌词</text>
+    <text x="450" y="247" font-size="10.5" fill="#94A3B8">catalog-service：曲库与授权信息维护</text>
+  </g>
+  <!-- 3 playlist -->
+  <g>
+    <rect x="810" y="98" width="360" height="160" rx="12" fill="#FFFFFF" stroke="#CBD5E1"/>
+    <rect x="810" y="98" width="4" height="160" rx="2" fill="#7C3AED"/>
+    <text x="830" y="125" font-size="14.5" font-weight="700" fill="#5B21B6">music_playlist · 歌单库</text>
+    <text x="830" y="150" font-size="11" fill="#475569">· playlist 歌单（version 乐观锁、可见性）</text>
+    <text x="830" y="169" font-size="11" fill="#475569">· playlist_song 曲目（position、联合唯一）</text>
+    <text x="830" y="188" font-size="11" fill="#475569">· playlist_collaborator 协作者（ACTIVE/REVOKED）</text>
+    <text x="830" y="207" font-size="11" fill="#475569">· playlist_collect 歌单收藏</text>
+    <text x="830" y="236" font-size="10.5" fill="#94A3B8">playlist-service：创作 / 发布 / 协作编辑</text>
+  </g>
+  <!-- 4 behavior -->
+  <g>
+    <rect x="1190" y="98" width="360" height="160" rx="12" fill="#FFFFFF" stroke="#CBD5E1"/>
+    <rect x="1190" y="98" width="4" height="160" rx="2" fill="#0D9488"/>
+    <text x="1210" y="125" font-size="14.5" font-weight="700" fill="#115E59">music_behavior · 行为库</text>
+    <text x="1210" y="150" font-size="11" fill="#475569">· play_event 播放事件（uk event_no 幂等）</text>
+    <text x="1210" y="169" font-size="11" fill="#475569">· 来源 source：USER / SEARCH / RECOMMEND / FRIEND</text>
+    <text x="1210" y="188" font-size="11" fill="#475569">· favorite 收藏歌曲（uk 用户+歌曲）</text>
+    <text x="1210" y="207" font-size="11" fill="#475569">· user_feedback 反馈 / preference_adjustment 排除撤销</text>
+    <text x="1210" y="236" font-size="10.5" fill="#94A3B8">behavior-service：播放上报、历史、偏好修正</text>
+  </g>
+
+  <!-- Row 2 -->
+  <!-- 5 recommend -->
+  <g>
+    <rect x="50" y="274" width="360" height="160" rx="12" fill="#FFFFFF" stroke="#CBD5E1"/>
+    <rect x="50" y="274" width="4" height="160" rx="2" fill="#0284C7"/>
+    <text x="70" y="301" font-size="14.5" font-weight="700" fill="#075985">music_recommend · 推荐库</text>
+    <text x="70" y="326" font-size="11" fill="#475569">· user_profile 画像（曲风/歌手/年代 JSON）</text>
+    <text x="70" y="345" font-size="11" fill="#475569">· recommend_batch 批次（uk 用户+类型+日期）</text>
+    <text x="70" y="364" font-size="11" fill="#475569">· recommend_item 明细（C/T/融合/惩罚/理由）</text>
+    <text x="70" y="393" font-size="10.5" fill="#94A3B8">recommend-service 编排 + Python 引擎计算</text>
+    <text x="70" y="412" font-size="10.5" fill="#94A3B8">每日推荐 / 雷达音乐 / 首页推荐</text>
+  </g>
+  <!-- 6 stats -->
+  <g>
+    <rect x="430" y="274" width="360" height="160" rx="12" fill="#FFFFFF" stroke="#CBD5E1"/>
+    <rect x="430" y="274" width="4" height="160" rx="2" fill="#059669"/>
+    <text x="450" y="301" font-size="14.5" font-weight="700" fill="#065F46">music_stats · 统计库</text>
+    <text x="450" y="326" font-size="11" fill="#475569">· user_daily_stat 日统计 / user_song_stat 歌曲累计</text>
+    <text x="450" y="345" font-size="11" fill="#475569">· user_month_tag_stat 月度曲风标签</text>
+    <text x="450" y="364" font-size="11" fill="#475569">· user_month_artist_stat 月度歌手</text>
+    <text x="450" y="383" font-size="11" fill="#475569">· yearly_summary 年度音乐总结</text>
+    <text x="450" y="412" font-size="10.5" fill="#94A3B8">stats-service 消费播放事件异步聚合</text>
+  </g>
+  <!-- 7 social -->
+  <g>
+    <rect x="810" y="274" width="360" height="160" rx="12" fill="#FFFFFF" stroke="#CBD5E1"/>
+    <rect x="810" y="274" width="4" height="160" rx="2" fill="#E11D48"/>
+    <text x="830" y="301" font-size="14.5" font-weight="700" fill="#9F1239">music_social · 社区好友库</text>
+    <text x="830" y="326" font-size="11" fill="#475569">· comment 评论（多态关联）/ comment_like 点赞</text>
+    <text x="830" y="345" font-size="11" fill="#475569">· topic 话题 / report 举报处理</text>
+    <text x="830" y="364" font-size="11" fill="#475569">· friend_request 好友申请流转</text>
+    <text x="830" y="383" font-size="11" fill="#475569">· friendship 好友关系（low/high 归一化唯一）</text>
+    <text x="830" y="412" font-size="10.5" fill="#94A3B8">social-service：评论 / 话题 / 举报 / 双向好友</text>
+  </g>
+  <!-- 8 listen -->
+  <g>
+    <rect x="1190" y="274" width="360" height="160" rx="12" fill="#FFFFFF" stroke="#CBD5E1"/>
+    <rect x="1190" y="274" width="4" height="160" rx="2" fill="#BE185D"/>
+    <text x="1210" y="301" font-size="14.5" font-weight="700" fill="#9D174D">music_listen · 一起听库</text>
+    <text x="1210" y="326" font-size="11" fill="#475569">· listen_room 房间（state_version 版本号）</text>
+    <text x="1210" y="345" font-size="11" fill="#475569">· room_member 成员（HOST/MEMBER、KICKED）</text>
+    <text x="1210" y="364" font-size="11" fill="#475569">· room_message 聊天（seq 房间内递增）</text>
+    <text x="1210" y="383" font-size="11" fill="#475569">· room_invite 好友邀请</text>
+    <text x="1210" y="412" font-size="10.5" fill="#94A3B8">listen-service：WebSocket 同步与实时聊天</text>
+  </g>
+
+  <!-- Row 3 -->
+  <!-- 9 notify -->
+  <g>
+    <rect x="50" y="450" width="360" height="160" rx="12" fill="#FFFFFF" stroke="#CBD5E1"/>
+    <rect x="50" y="450" width="4" height="160" rx="2" fill="#C026D3"/>
+    <text x="70" y="477" font-size="14.5" font-weight="700" fill="#86198F">music_notify · 通知库</text>
+    <text x="70" y="502" font-size="11" fill="#475569">· notification 站内通知</text>
+    <text x="70" y="521" font-size="11" fill="#475569">（type、payload JSON、read_flag）</text>
+    <text x="70" y="540" font-size="11" fill="#475569">· /ws/notify 在线实时推送</text>
+    <text x="70" y="569" font-size="10.5" fill="#94A3B8">notify-service 消费各类业务事件</text>
+  </g>
+  <!-- 10 audit -->
+  <g>
+    <rect x="430" y="450" width="360" height="160" rx="12" fill="#FFFFFF" stroke="#CBD5E1"/>
+    <rect x="430" y="450" width="4" height="160" rx="2" fill="#475569"/>
+    <text x="450" y="477" font-size="14.5" font-weight="700" fill="#1E293B">music_audit · 审计库</text>
+    <text x="450" y="502" font-size="11" fill="#475569">· sys_operation_log 操作日志</text>
+    <text x="450" y="521" font-size="11" fill="#475569">（action、target、detail JSON、IP）</text>
+    <text x="450" y="540" font-size="11" fill="#475569">· 由 audit.log 事件异步写入</text>
+    <text x="450" y="569" font-size="10.5" fill="#94A3B8">audit-service：管理端审计查询（ADMIN）</text>
+  </g>
+  <!-- 11 file -->
+  <g>
+    <rect x="810" y="450" width="360" height="160" rx="12" fill="#FFFFFF" stroke="#CBD5E1"/>
+    <rect x="810" y="450" width="4" height="160" rx="2" fill="#DB2777"/>
+    <text x="830" y="477" font-size="14.5" font-weight="700" fill="#9D174D">music_file · 文件库</text>
+    <text x="830" y="502" font-size="11" fill="#475569">· file_object 文件元数据</text>
+    <text x="830" y="521" font-size="11" fill="#475569">（bucket、object_key、biz_type、大小）</text>
+    <text x="830" y="540" font-size="11" fill="#475569">· MinIO：audio 私有 / cover、avatar 公开</text>
+    <text x="830" y="559" font-size="11" fill="#475569">· 音频预签名 URL（1 小时，支持 Range）</text>
+    <text x="830" y="588" font-size="10.5" fill="#94A3B8">file-service 统一操作对象存储</text>
+  </g>
+  <!-- 12 ES -->
+  <g>
+    <rect x="1190" y="450" width="360" height="160" rx="12" fill="#FFF7ED" stroke="#FDBA74"/>
+    <rect x="1190" y="450" width="4" height="160" rx="2" fill="#EA580C"/>
+    <text x="1210" y="477" font-size="14.5" font-weight="700" fill="#9A3412">Elasticsearch · 检索索引（非 MySQL）</text>
+    <text x="1210" y="502" font-size="11" fill="#475569">· song_v1 歌曲索引（IK 中文分词）</text>
+    <text x="1210" y="521" font-size="11" fill="#475569">· playlist_v1 公开歌单索引</text>
+    <text x="1210" y="540" font-size="11" fill="#475569">· artist_v1 歌手索引</text>
+    <text x="1210" y="559" font-size="11" fill="#475569">· MQ 增量同步 + 别名原子全量重建</text>
+    <text x="1210" y="588" font-size="10.5" fill="#9A3412">search-service：全文检索 / 高亮 / 降级</text>
+  </g>
+
+  <!-- Relationship panel -->
+  <rect x="50" y="628" width="1500" height="338" rx="14" fill="#FFFFFF" stroke="#CBD5E1"/>
+  <text x="74" y="660" font-size="15.5" font-weight="700" fill="#1E293B">核心实体关系主线（逻辑关联，非物理外键）</text>
+  <text x="1526" y="660" font-size="10.5" fill="#94A3B8" text-anchor="end">跨服务通过 Feign 内部接口 + RabbitMQ 事件保证最终一致</text>
+
+  <!-- 6 flow cards -->
+  <g>
+    <rect x="74" y="676" width="728" height="82" rx="10" fill="#F8FAFC" stroke="#E2E8F0"/>
+    <circle cx="98" cy="702" r="13" fill="#4F46E5"/><text x="98" y="706.5" font-size="12.5" font-weight="700" fill="#fff" text-anchor="middle">1</text>
+    <text x="120" y="706" font-size="12.8" font-weight="700" fill="#0F172A">曲库主线</text>
+    <text x="120" y="728" font-size="11" fill="#475569">歌手 1—N 专辑 1—N 歌曲；歌曲 N—N 歌手（song_artist）、N—N 标签（song_tag）；</text>
+    <text x="120" y="747" font-size="11" fill="#475569">歌曲 1—N 逐行歌词。</text>
+  </g>
+  <g>
+    <rect x="822" y="676" width="704" height="82" rx="10" fill="#F8FAFC" stroke="#E2E8F0"/>
+    <circle cx="846" cy="702" r="13" fill="#7C3AED"/><text x="846" y="706.5" font-size="12.5" font-weight="700" fill="#fff" text-anchor="middle">2</text>
+    <text x="868" y="706" font-size="12.8" font-weight="700" fill="#0F172A">歌单主线</text>
+    <text x="868" y="728" font-size="11" fill="#475569">用户 1—N 歌单；歌单 N—N 歌曲（playlist_song 带 position）；</text>
+    <text x="868" y="747" font-size="11" fill="#475569">用户 N—N 歌单：收藏 playlist_collect、协作 playlist_collaborator。</text>
+  </g>
+  <g>
+    <rect x="74" y="770" width="728" height="82" rx="10" fill="#F8FAFC" stroke="#E2E8F0"/>
+    <circle cx="98" cy="796" r="13" fill="#0D9488"/><text x="98" y="800.5" font-size="12.5" font-weight="700" fill="#fff" text-anchor="middle">3</text>
+    <text x="120" y="800" font-size="12.8" font-weight="700" fill="#0F172A">行为主线</text>
+    <text x="120" y="822" font-size="11" fill="#475569">用户 1—N 播放事件 N—1 歌曲，并可关联来源歌单 / 房间；event_no 唯一保证幂等，</text>
+    <text x="120" y="841" font-size="11" fill="#475569">exclude_from_recommend 标记只影响推荐权重，不影响听歌统计时长。</text>
+  </g>
+  <g>
+    <rect x="822" y="770" width="704" height="82" rx="10" fill="#F8FAFC" stroke="#E2E8F0"/>
+    <circle cx="846" cy="796" r="13" fill="#0284C7"/><text x="846" y="800.5" font-size="12.5" font-weight="700" fill="#fff" text-anchor="middle">4</text>
+    <text x="868" y="800" font-size="12.8" font-weight="700" fill="#0F172A">推荐主线</text>
+    <text x="868" y="822" font-size="11" fill="#475569">用户 1—1 画像；推荐批次 1—N 推荐明细 N—1 歌单；明细持久化协同分、内容分、</text>
+    <text x="868" y="841" font-size="11" fill="#475569">融合分、重合惩罚与推荐理由，支持每日批次与雷达音乐。</text>
+  </g>
+  <g>
+    <rect x="74" y="864" width="728" height="82" rx="10" fill="#F8FAFC" stroke="#E2E8F0"/>
+    <circle cx="98" cy="890" r="13" fill="#E11D48"/><text x="98" y="894.5" font-size="12.5" font-weight="700" fill="#fff" text-anchor="middle">5</text>
+    <text x="120" y="894" font-size="12.8" font-weight="700" fill="#0F172A">社区与好友</text>
+    <text x="120" y="916" font-size="11" fill="#475569">评论多态关联歌单 / 歌曲 / 话题；好友申请 PENDING→ACCEPTED 后写入 friendship，</text>
+    <text x="120" y="935" font-size="11" fill="#475569">关系按 min/max 归一化存储，(user_low_id, user_high_id) 唯一防止重复好友。</text>
+  </g>
+  <g>
+    <rect x="822" y="864" width="704" height="82" rx="10" fill="#F8FAFC" stroke="#E2E8F0"/>
+    <circle cx="846" cy="890" r="13" fill="#BE185D"/><text x="846" y="894.5" font-size="12.5" font-weight="700" fill="#fff" text-anchor="middle">6</text>
+    <text x="868" y="894" font-size="12.8" font-weight="700" fill="#0F172A">实时房间</text>
+    <text x="868" y="916" font-size="11" fill="#475569">房间 1—N 成员 / 消息 / 邀请；聊天消息 seq 在房间内原子递增；踢人写入 KICKED</text>
+    <text x="868" y="935" font-size="11" fill="#475569">状态与 Redis 被踢集合，被踢成员不能重新加入，但不影响系统登录态。</text>
+  </g>
+</svg>
